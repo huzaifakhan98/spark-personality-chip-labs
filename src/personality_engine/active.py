@@ -99,7 +99,7 @@ def clear_active_personality() -> None:
     """Remove the active personality setting."""
     # Use missing_ok=True so a concurrent clear (or pre-cleared state)
     # does not crash with FileNotFoundError; this matches the EAFP style
-    # already used for CACHE_FILE.unlink() below.
+    # already used for CACHE_FILE.unlink(missing_ok=True) below.
     ACTIVE_FILE.unlink(missing_ok=True)
     clear_cache()
 
@@ -118,7 +118,7 @@ def clear_cache() -> None:
     _memory_cache.clear()
     if CACHE_FILE.exists():
         try:
-            CACHE_FILE.unlink()
+            CACHE_FILE.unlink(missing_ok=True)
         except OSError:
             pass
 
